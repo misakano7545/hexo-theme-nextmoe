@@ -1,7 +1,9 @@
 /* 站点级覆盖：只放 Stack 上游没有、而 Hexo 这边必须补的东西 */
 
 /* ---- Hexo 代码块（highlight.js 关闭后只剩 Hexo 自己的类名）---- */
-.article-content .highlight table { border: 0; margin: 0; width: 100%; background: none; }
+/* 和正文左对齐、不出血；横向滚动放在 table 上，右上角复制按钮不跟着滚走 */
+.article-content .highlight { margin-left: 0; margin-right: 0; width: auto; }
+.article-content .highlight table { display: block; border: 0; margin: 0; width: 100%; overflow-x: auto; background: none; }
 .article-content .highlight tr, .article-content .highlight td { border: 0; background: none; padding: 0; }
 .article-content .highlight .line { display: block; }
 .article-content .highlight, .article-content .highlight pre,
