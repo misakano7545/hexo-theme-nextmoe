@@ -36,12 +36,16 @@
     document.querySelectorAll('.article-content .highlight').forEach(function (block) {
         var pre = block.querySelector('td.code pre') || block.querySelector('pre');
         if (!pre || !navigator.clipboard) return;
+        // 第二段 class 是 Hexo 标注的语言名，显示在右上角
+        var lang = Array.prototype.filter.call(block.classList, function (c) { return c !== 'highlight'; })[0];
+        if (lang) block.dataset.lang = lang;
         var btn = document.createElement('button');
         btn.className = 'copyCodeButton';
         btn.textContent = 'Copy';
         block.appendChild(btn);
         btn.addEventListener('click', function () {
-            navigator.clipboard.writeText(pre.textContent).then(function () {
+            // innerText 才会把 <br> 换行还原成 \n，textContent 会把多行粘成一行
+            navigator.clipboard.writeText(pre.innerText.replace(/\n$/, '')).then(function () {
                 btn.textContent = 'Copied!';
                 setTimeout(function () { btn.textContent = 'Copy'; }, 1000);
             });
