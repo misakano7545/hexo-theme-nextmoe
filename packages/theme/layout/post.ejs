@@ -45,10 +45,6 @@ var minutes = Math.max(1, Math.ceil(strip_html(page.content).length / 400));
         <section class="article-copyright"><%- CC %><span><%- theme.slotCopyright %></span></section>
         <% } %>
     </footer>
-
-    <% if (theme.function.copyCode) { %>
-    <%- js_auto_version('js/copy-codeblock') %>
-    <% } %>
 </article>
 <% if (page.comments && theme.slotComment) { %>
 <div class="article-comments"><%- theme.slotComment %></div>
