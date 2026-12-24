@@ -90,34 +90,6 @@ document
         item.style.minHeight = item.childNodes[3].clientHeight + 'px';
     });
 
-window.onload = function() {
-    lax.init();
-
-    // Add a driver that we use to control our animations
-    lax.addDriver('scrollY', () => {
-        return window.scrollY;
-    });
-
-    // Add animation bindings to elements
-    lax.addElements('.backtop', {
-        scrollY: {
-            opacity: [
-                ['screenHeight', 'screenHeight+300', 'screenHeight+600'],
-                [0, 0, 1]
-            ]
-        }
-    });
-
-    lax.addElements('.nexmoe-post-cover', {
-        scrollY: {
-            opacity: [
-                ['elInY', 'elInY+200'],
-                [0, 1]
-            ]
-        }
-    });
-};
-
 // 深浅色切换：没存过偏好就跟随系统，点了才写 localStorage。
 // app.js 是 async 加载的，DOM 可能还没解析完，所以两种时机都要接。
 const initThemeToggle = () => {
