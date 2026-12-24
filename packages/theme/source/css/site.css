@@ -131,3 +131,16 @@ html[data-scheme=dark] .article-content .highlight .link { color: #66d9ef; }
     .mobile-toc .toc-link { display: block; padding: 5px 0; color: var(--card-text-color-main); line-height: 1.5; }
     .mobile-toc .toc-link:hover, .mobile-toc .toc-link:focus-visible { color: var(--accent-color); }
 }
+
+/* ---- 自定义 404（layout/404.ejs）---- */
+.notfound-card { align-items: center; gap: clamp(16px, 4vw, 40px); padding: var(--card-padding); }
+.notfound-code { flex: none; font-size: clamp(6.4rem, 16vw, 11rem); font-weight: 800; line-height: 1; letter-spacing: -.04em; color: var(--accent-color); font-variant-numeric: tabular-nums; }
+.notfound-card .section-description { line-height: 1.7; }
+.notfound-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.notfound-button { display: inline-flex; align-items: center; padding: 8px 18px; border: 1px solid var(--accent-color); border-radius: var(--tag-border-radius); background: var(--accent-color); color: var(--accent-color-text); font-size: 1.4rem; font-weight: 700; line-height: 1.6; transition: opacity .2s ease; }
+.notfound-button:hover { opacity: .85; }
+.notfound-button--ghost { background: transparent; color: var(--accent-color); }
+.notfound-recent { margin-top: var(--section-separation); }
+@media (max-width: 639.98px) {
+    .notfound-card { flex-direction: column; align-items: flex-start; gap: 8px; }
+}

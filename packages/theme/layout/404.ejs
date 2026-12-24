@@ -1,0 +1,32 @@
+<%
+var recent = site.posts.sort('date', -1).limit(5);
+%>
+<header>
+    <h3 class="section-title">404 · 页面走丢了</h3>
+    <div class="section-card notfound-card">
+        <div class="notfound-code" aria-hidden="true">404</div>
+        <div class="section-details">
+            <h1 class="section-term">这个页面走丢了</h1>
+            <p class="section-description">可能是链接已经失效，或者地址里输错了一个字。可以回到首页，或者从最近的文章继续逛。</p>
+            <div class="notfound-actions">
+                <a class="notfound-button" href="<%- url_for('/') %>">回到首页</a>
+                <a class="notfound-button notfound-button--ghost" href="<%- url_for('/archives/') %>">文章归档</a>
+            </div>
+        </div>
+    </div>
+</header>
+<section class="notfound-recent">
+    <h2 class="section-title">最近更新</h2>
+    <section class="article-list--compact">
+        <% recent.forEach(function (post) { %>
+        <article>
+            <a href="<%- url_for(post.path) %>">
+                <div class="article-details">
+                    <h2 class="article-title"><%= post.title %></h2>
+                    <footer class="article-time"><time datetime="<%= post.date.toISOString() %>"><%= date(post.date, 'YYYY年M月D日') %></time></footer>
+                </div>
+            </a>
+        </article>
+        <% }); %>
+    </section>
+</section>
