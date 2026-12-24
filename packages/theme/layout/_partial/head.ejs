@@ -70,7 +70,8 @@ if (seoImage) seo.image = seoImage;
 <% } %>
 <script type="application/ld+json"><%- JSON.stringify(seo).replace(/</g, '\\u003c') %></script>
 
-<link rel="shortcut icon" href="<%= theme.favicon.href %>" type="<%= theme.favicon.type %>" />
+<link rel="icon" href="<%= url_for(theme.favicon.href) %>" type="<%= theme.favicon.type %>">
+<% if (theme.favicon.apple_touch) { %><link rel="apple-touch-icon" href="<%= url_for(theme.favicon.apple_touch) %>"><% } %>
 <%- open_graph({image: seoImage, url: seoUrl, twitter_card: seoImage ? 'summary_large_image' : 'summary', twitter_image: seoImage, twitter_id: theme.twitter, google_plus: theme.google_plus, fb_admins: theme.fb_admins, fb_app_id: theme.fb_app_id}) %>
 <%- css_auto_version('css/stack') %>
 <%- css_auto_version('css/site') %>
