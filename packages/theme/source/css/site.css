@@ -100,3 +100,9 @@ html[data-scheme=dark] .article-content .highlight .link { color: #66d9ef; }
 .site-footer .beian { margin-top: 12px; font-size: 1.3rem; line-height: 1.9; color: var(--card-text-color-tertiary); }
 .site-footer .beian a { color: inherit; }
 .site-footer .beian a:hover { color: var(--accent-color); }
+
+/* ---- 首页分类标签配色：原来绿/粉/橙上的白字对比度只有 2.60 / 2.91 / 1.72，这里只加深这三个底色，白字保留 ----
+   绿 #4a7440 5.44:1，粉 #b8435a 5.27:1，橙 #a85f00 4.88:1，均达到 WCAG AA（正文 4.5:1） */
+.article-list article:nth-child(5n+1) .article-category a { background: #4a7440; }
+.article-list article:nth-child(5n+2) .article-category a { background: #b8435a; }
+.article-list article:nth-child(5n+4) .article-category a { background: #a85f00; }
