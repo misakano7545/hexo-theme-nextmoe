@@ -53,8 +53,13 @@ document.querySelectorAll('a.toc-link').forEach(item => {
     item.addEventListener('click', function(ev) {
         ev.preventDefault();
         const title = this.getAttribute('href');
+        const target = title && title.charAt(0) === '#' ? document.querySelector(decodeURI(title)) : null;
+        if (!target) return;
+        // 手机端目录在 <details> 里，点了标题就收起面板
+        const panel = this.closest('.mobile-toc');
+        if (panel) panel.open = false;
         window.scroll({
-            top: document.querySelector(decodeURI(title)).offsetTop - 24,
+            top: target.offsetTop - 24,
             behavior: 'smooth'
         });
     });

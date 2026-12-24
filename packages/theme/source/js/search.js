@@ -82,6 +82,27 @@ function format(word) {
     return word.trim().split(/\s+/).filter(Boolean);
 }
 
+// 手机端菜单里的搜索入口：先收起菜单，再打开搜索浮层
+function bindMenuSearch() {
+    const btn = document.querySelector('.menu-search-button');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+        document.body.classList.remove('show-menu');
+        const menu = document.getElementById('main-menu');
+        const toggle = document.getElementById('toggle-menu');
+        if (menu) menu.classList.remove('show');
+        if (toggle) toggle.classList.remove('is-active');
+        openSearch();
+    });
+}
+
+// Esc 关闭搜索浮层
+document.addEventListener('keydown', ev => {
+    if (ev.key !== 'Escape') return;
+    const space = document.getElementById('nexmoe-search-space');
+    if (space && space.style.display === 'flex') sclose();
+});
+
 // 主程序
 function bindSearch() {
     const widgetInput = document.getElementById('search_value');
@@ -95,7 +116,8 @@ function bindSearch() {
 }
 
 if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', bindSearch);
+    document.addEventListener('DOMContentLoaded', () => { bindSearch(); bindMenuSearch(); });
 } else {
     bindSearch();
+    bindMenuSearch();
 }
